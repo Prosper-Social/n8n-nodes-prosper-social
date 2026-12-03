@@ -1,6 +1,6 @@
 {
   "name": "n8n-nodes-prosper-social",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "n8n node for Prosper Social: subscribers, articles, posts, statistics and real-time events.",
   "license": "MIT",
   "homepage": "https://prosper-social.com",
