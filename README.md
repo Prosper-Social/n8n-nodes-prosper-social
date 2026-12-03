@@ -1,48 +1,90 @@
 # n8n-nodes-prosper-social
 
-This is an n8n community node. It lets you use _app/service name_ in your n8n workflows.
+This is an n8n community node. It lets you use [Prosper Social](https://prosper-social.com) in your n8n workflows.
 
-_App/service name_ is _one or two sentences describing the service this node integrates with_.
+Prosper Social is a creator platform to publish posts, articles, newsletters and podcasts, grow an audience and earn from paid subscriptions and tips.
 
-[n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/n8n-community-license/) workflow automation platform.
+[n8n](https://n8n.io/) is a [fair-code licensed](https://docs.n8n.io/sustainable-use-license/) workflow automation platform.
 
-[Installation](#installation)
-[Operations](#operations)
-[Credentials](#credentials)
-[Compatibility](#compatibility)
-[Usage](#usage)
-[Resources](#resources)
-[Version history](#version-history)
+- [Installation](#installation)
+- [Credentials](#credentials)
+- [Operations](#operations)
+- [Trigger events](#trigger-events)
+- [Compatibility](#compatibility)
+- [Usage](#usage)
+- [Resources](#resources)
 
 ## Installation
 
-Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation.
-
-## Operations
-
-_List the operations supported by your node._
+Follow the [installation guide](https://docs.n8n.io/integrations/community-nodes/installation/) in the n8n community nodes documentation, and search for `n8n-nodes-prosper-social`.
 
 ## Credentials
 
-_If users need to authenticate with the app/service, provide details here. You should include prerequisites (such as signing up with the service), available authentication methods, and how to set them up._
+You need a Prosper Social API key.
+
+1. Sign in to [Prosper Social](https://prosper-social.com) and open **Studio › API**.
+2. Create a key. Two-factor authentication must be enabled on your account.
+   - A **read-only** key is enough to list your content, subscribers and statistics, and to use the trigger.
+   - To **add subscribers** or **create drafts**, check the write option when creating the key.
+3. In n8n, create a **Prosper Social API** credential and paste the key. n8n tests it automatically.
+
+You can revoke a key at any time from **Studio › API**.
+
+## Operations
+
+| Resource | Operation | Description |
+|---|---|---|
+| Account | Get | Get the account linked to the API key |
+| Article | Create Draft | Create an article draft. Drafts are never published automatically: you review and publish them in Prosper Social |
+| Article | Get Many | Get your published articles |
+| Paid Subscription | Get Many | Get your active paid subscriptions |
+| Post | Get Many | Get your published posts |
+| Statistic | Get | Get your key statistics for the last 7 or 30 days |
+| Subscriber | Create | Add a person to your subscribers (write key required) |
+| Subscriber | Get Many | Get your subscribers |
+
+All list operations support **Return All** and **Limit** (up to 50 results per page).
+
+The **Prosper Social** node can also be used as a tool by n8n AI agents.
+
+## Trigger events
+
+The **Prosper Social Trigger** node starts a workflow as soon as an event happens. The webhook is created in Prosper Social when the workflow is activated, and deleted when it is deactivated.
+
+| Event | When it fires |
+|---|---|
+| Article Published | You publish an article |
+| Comment Created | Someone comments on one of your posts or articles |
+| Paid Subscription Ended | A paid subscription stops being active |
+| Paid Subscription Started | A paid subscription becomes active |
+| Post Published | You publish a post |
+| Subscriber Added | Someone subscribes to you |
+| Subscriber Removed | A subscriber leaves |
+| Tip Received | You receive a tip or a donation |
+
+Each event is delivered as JSON with three fields: `event`, `created_at` and `data` (the details of the subscriber, content or payment).
 
 ## Compatibility
 
-This node needs n8n 2.46.1 or later.
-
-_State the minimum n8n version, as well as which versions you test against. You can also include any known version incompatibility issues._
+Built and tested with n8n 3.4. The node has no runtime dependencies.
 
 ## Usage
 
-_This is an optional section. Use it to help users with any difficult or confusing aspects of the node._
+Example workflows:
 
-_By the time users are looking for community nodes, they probably already know n8n basics. But if you expect new users, you can link to the [Try it out](https://docs.n8n.io/try-it-out/) documentation to help them get started._
+- Send a welcome email or a Slack message when a new subscriber arrives.
+- Add every new paid subscriber to your CRM or a Google Sheet.
+- Turn your notes, an RSS feed or an AI agent output into Prosper Social article drafts.
+- Post a weekly summary of your statistics to your team channel.
+
+Prosper Social applies rate limits to protect the platform: 60 requests per minute and 5,000 per day per API key, and up to 100 drafts per day.
 
 ## Resources
 
-* [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
-* _Link to app/service documentation._
+- [n8n community nodes documentation](https://docs.n8n.io/integrations/#community-nodes)
+- [Prosper Social](https://prosper-social.com)
+- [Prosper Social help center](https://hub.prosper-social.com)
 
-## Version history
+## License
 
-_This is another optional section. If your node has multiple versions, include a short description of available versions and what changed, as well as any compatibility impact._
+[MIT](https://github.com/Prosper-Social/n8n-nodes-prosper-social/blob/main/LICENSE.md)
