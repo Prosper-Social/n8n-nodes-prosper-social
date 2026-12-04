@@ -1,6 +1,7 @@
 import { NodeConnectionTypes, type INodeType, type INodeTypeDescription } from 'n8n-workflow';
 import { accountDescription } from './resources/account';
 import { articleDescription } from './resources/article';
+import { episodeDescription } from './resources/episode';
 import { paidSubscriptionDescription } from './resources/paidSubscription';
 import { postDescription } from './resources/post';
 import { statisticDescription } from './resources/statistic';
@@ -14,7 +15,7 @@ export class ProsperSocial implements INodeType {
 		group: ['transform'],
 		version: 1,
 		subtitle: '={{$parameter["operation"] + ": " + $parameter["resource"]}}',
-		description: 'Manage your Prosper Social subscribers, articles, posts and statistics',
+		description: 'Manage your Prosper Social subscribers, articles, podcast episodes, posts and statistics',
 		defaults: {
 			name: 'Prosper Social',
 		},
@@ -38,6 +39,7 @@ export class ProsperSocial implements INodeType {
 				options: [
 					{ name: 'Account', value: 'account' },
 					{ name: 'Article', value: 'article' },
+					{ name: 'Episode', value: 'episode' },
 					{ name: 'Paid Subscription', value: 'paidSubscription' },
 					{ name: 'Post', value: 'post' },
 					{ name: 'Statistic', value: 'statistic' },
@@ -47,6 +49,7 @@ export class ProsperSocial implements INodeType {
 			},
 			...accountDescription,
 			...articleDescription,
+			...episodeDescription,
 			...paidSubscriptionDescription,
 			...postDescription,
 			...statisticDescription,
