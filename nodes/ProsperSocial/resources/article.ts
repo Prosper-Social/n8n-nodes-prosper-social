@@ -50,13 +50,22 @@ export const articleDescription: INodeProperties[] = [
 		routing: { send: { type: 'body', property: 'texte' } },
 	},
 	{
-		displayName: 'Subtitle',
-		name: 'subtitle',
-		type: 'string',
-		default: '',
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
 		displayOptions: { show: showCreate },
-		description: 'Optional subtitle shown under the title',
-		routing: { send: { type: 'body', property: 'sous_titre' } },
+		options: [
+			{
+				displayName: 'Subtitle',
+				name: 'subtitle',
+				type: 'string',
+				default: '',
+				description: 'Subtitle shown under the title',
+				routing: { send: { type: 'body', property: 'sous_titre' } },
+			},
+		],
 	},
 	...getManyFields('article'),
 ];

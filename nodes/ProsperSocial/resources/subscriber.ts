@@ -41,13 +41,22 @@ export const subscriberDescription: INodeProperties[] = [
 		routing: { send: { type: 'body', property: 'email' } },
 	},
 	{
-		displayName: 'First Name',
-		name: 'firstName',
-		type: 'string',
-		default: '',
+		displayName: 'Additional Fields',
+		name: 'additionalFields',
+		type: 'collection',
+		placeholder: 'Add Field',
+		default: {},
 		displayOptions: { show: showCreate },
-		description: 'First name of the subscriber',
-		routing: { send: { type: 'body', property: 'prenom' } },
+		options: [
+			{
+				displayName: 'First Name',
+				name: 'firstName',
+				type: 'string',
+				default: '',
+				description: 'First name of the subscriber',
+				routing: { send: { type: 'body', property: 'prenom' } },
+			},
+		],
 	},
 	...getManyFields('subscriber'),
 ];
