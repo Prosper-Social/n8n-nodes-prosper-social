@@ -24,8 +24,9 @@ You need a Prosper Social API key.
 
 1. Sign in to [Prosper Social](https://prosper-social.com) and open **Studio › API**.
 2. Create a key. Two-factor authentication must be enabled on your account.
-   - A **read-only** key is enough to list your content, subscribers and statistics, and to use the trigger.
-   - To **add subscribers** or **create drafts**, check the write option when creating the key.
+   - **Lecture seule** (read only) is enough to list your content, subscribers and statistics, and to use the trigger.
+   - **Brouillons seulement** (drafts only) can only create drafts.
+   - **Abonnés et brouillons** (subscribers and drafts) does all of this and can add subscribers.
 3. In n8n, create a **Prosper Social API** credential and paste the key. n8n tests it automatically.
 
 You can revoke a key at any time from **Studio › API**.
